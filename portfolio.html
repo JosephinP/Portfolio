@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josephin P - Portfolio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #0073b1;
+            color: #fff;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        header img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            margin-bottom: 10px;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #333;
+            position: fixed;
+            width: 100%;
+            top: 200px;
+            z-index: 1000;
+        }
+        nav a {
+            color: #fff;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+            flex-grow: 1;
+        }
+        nav a:hover {
+            background-color: #575757;
+        }
+        .content {
+            max-width: 800px;
+            margin: 260px auto 20px auto;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        section {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        a {
+            color: #0073b1;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const sections = document.querySelectorAll("section");
+            const navLinks = document.querySelectorAll("nav a");
+            const allSections = () => sections.forEach(section => section.style.display = "block");
+            const clearActiveLinks = () => navLinks.forEach(link => link.classList.remove("active"));
+            
+            if (location.hash) {
+                sections.forEach(section => section.style.display = "none");
+                document.querySelector(location.hash).style.display = "block";
+            } else {
+                allSections();
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    clearActiveLinks();
+                    this.classList.add("active");
+                    const targetSection = document.querySelector(this.getAttribute("href"));
+                    sections.forEach(section => section.style.display = "none");
+                    targetSection.style.display = "block";
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <!-- Main Heading with Profile Image -->
+    <header>
+        <img src="Josephin.JPG" alt="Josephin P">
+        <h1> Josephin P</h1>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav>
+        <a href="#about">About Me</a>
+        <a href="#skills">Skills & Interests</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    
+    <div class="content">
+        <!-- About Me Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                My name is Josephin P, and I am currently pursuing my Artificial Intelligence amd Data Sccience at Karunya Institute of Technology and Sciences. 
+                I have a passion machine learning and Data Science, and I am continuously working on enhancing my skills in these areas. 
+                I have experience in machine learning,deep learning, and web development. 
+                I am unique because of my dedication to learning and my ability to apply knowledge in real-world projects.
+            </p>
+        </section>
+        
+        <!-- Skills and Interests Section -->
+        <section id="skills">
+            <h2>Skills and Interests</h2>
+            <h3>Skills</h3>
+            <ul>
+                <li>Machine Learning</li>
+                <li>Data Science</li>
+                <li>Web Development</li>
+                <li>Deep Learning</li>
+            </ul>
+            <h3>Interests</h3>
+            <ul>
+               <li>Machine Learning Model Development</li>
+               <li>Deep Learning for Image and Text Processing</li>
+               <li>Developing Innovative AI Solutions</li>
+            </ul>
+        </section>
+        
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <ul>
+                <li>Facial Emotion Recognition</li>
+                <li>Name Entity Recognition</li>
+                <li>Plant Disease Detection</li>
+        
+            </ul>
+            <!-- Add more projects as needed -->
+        </section>
+        
+        <!-- Contact Information Section -->
+        <section id="contact">
+            <h2>Contact Information</h2>
+            <p>Email: <a href="mailto:josephinp@karunya.edu.in">josephinp@karunya.edu.in</a></p>
+            <p>LinkedIn: <a href="www.linkedin.com/in/josephinp">www.linkedin.com/in/josephinp</a></p>
+        </section>
+    </div>
+</body>
+</html>
